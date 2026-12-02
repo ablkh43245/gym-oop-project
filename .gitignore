@@ -1,3 +1,19 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Compiled output & runtime data
+out/
+target/
+build/
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
 # Compiled class file
 *.class
 

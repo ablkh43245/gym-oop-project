@@ -113,4 +113,3 @@ public abstract class Membership implements Identifiable, Billable, Comparable<M
                 getType(), id, memberName, basePrice, startDate, endDate, active, getBenefits());
     }
 }
-

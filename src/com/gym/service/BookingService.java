@@ -92,7 +92,6 @@ public class BookingService {
                     "Member " + memberId + " is not booked for session " + sessionId + ".");
         }
 
-        // Polymorphic check-in (e.g., Basic decrements visits without instanceof)
         membership.onCheckIn();
         membershipRepo.save(membership);
 

@@ -29,7 +29,7 @@ public class ReportService {
         this.attendanceLog = attendanceLog;
     }
 
-    // Stream pipeline 1: revenue grouped by membership type (polymorphic pricing)
+
     public Map<String, Double> getRevenueByMembershipType(DiscountStrategy strategy) {
         return membershipRepo.findAll().stream()
                 .filter(Membership::isActive)
@@ -39,7 +39,7 @@ public class ReportService {
                 ));
     }
 
-    // Stream pipeline 2: total active revenue using map + reduce
+
     public double getTotalActiveRevenue(DiscountStrategy strategy) {
         return membershipRepo.findAll().stream()
                 .filter(Membership::isActive)
@@ -47,7 +47,7 @@ public class ReportService {
                 .reduce(0.0, Double::sum);
     }
 
-    // Stream pipeline 3: top N most popular sessions
+
     public List<TrainingSession> getTopPopularSessions(int limit) {
         return sessionRepo.findAll().stream()
                 .sorted(Comparator.comparingInt(TrainingSession::getEnrolledCount).reversed())
@@ -55,7 +55,7 @@ public class ReportService {
                 .collect(Collectors.toList());
     }
 
-    // Stream pipeline 4: available sessions filtered by trainer specialization
+
     public List<TrainingSession> findAvailableSessionsBySpecialization(String specialization) {
         String query = specialization.trim().toLowerCase();
         Set<String> matchingTrainerIds = trainerRepo.findAll().stream()
@@ -69,7 +69,7 @@ public class ReportService {
                 .collect(Collectors.toList());
     }
 
-    // Stream pipeline 5: average trainer rating
+
     public double getAverageTrainerRating() {
         return trainerRepo.findAll().stream()
                 .mapToDouble(Trainer::getRating)
@@ -77,7 +77,7 @@ public class ReportService {
                 .orElse(0.0);
     }
 
-    // Stream pipeline 6: attendance count per member
+
     public Map<String, Long> getAttendanceCountByMember() {
         return attendanceLog.stream()
                 .collect(Collectors.groupingBy(AttendanceRecord::getMemberId, Collectors.counting()));

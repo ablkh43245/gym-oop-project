@@ -5,7 +5,7 @@ End-of-term Java OOP console application for managing fitness club memberships, 
 ## Team
 * **Abylaikhan (Core OOP & UML):** `com.gym.model`, `com.gym.exception`, UML class diagram
 * **Tamirlan (Storage & Analytics):** `com.gym.repository`, `ReportService`, `README.md`
-* **ZhannurT (Services & Console UI):** `MembershipService`, `BookingService`, `com.gym.ui`, demo
+* **Zhannur (Services & Console UI):** `MembershipService`, `BookingService`, `com.gym.ui`, demo
 
 ---
 
